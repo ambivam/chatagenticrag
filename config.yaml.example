@@ -1,0 +1,164 @@
+
+# Example configuration file for Agentic RAG BDD Test Generator
+# Copy this file to config.yaml and update with your settings
+
+# MySQL Database Configuration
+mysql:
+  host: localhost
+  port: 3306
+  user: your_username
+  password: your_password
+  database: agentic_rag_db
+  charset: utf8mb4
+  autocommit: true
+
+# JIRA Integration Configuration
+jira:
+  server: https://your-domain.atlassian.net
+  email: your-email@company.com
+  api_token: your_jira_api_token
+  verify_ssl: true
+  timeout: 30
+
+# FAISS Vector Store Configuration
+faiss:
+  index_path: faiss_index
+  model_name: all-MiniLM-L6-v2
+  dimension: 384
+  similarity_threshold: 0.3
+  normalize_embeddings: true
+
+# OpenAI Configuration (Optional)
+openai:
+  api_key: your_openai_api_key
+  model: gpt-3.5-turbo
+  max_tokens: 2000
+  temperature: 0.7
+
+# Application Settings
+app:
+  # Logging configuration
+  log_level: INFO
+  log_file: logs/app.log
+  log_max_size: 10MB
+  log_backup_count: 5
+  
+  # Processing settings
+  max_results_per_source: 50
+  chunk_size: 1000
+  chunk_overlap: 200
+  
+  # File and directory settings
+  output_dir: output
+  sample_data_dir: sample_data
+  memory_db_path: memory_store.db
+  
+  # Session settings
+  session_timeout_hours: 24
+  max_chat_history: 100
+  
+  # Performance settings
+  enable_parallel_processing: true
+  max_concurrent_queries: 3
+  query_timeout_seconds: 60
+  
+  # UI settings
+  streamlit_port: 8501
+  streamlit_host: localhost
+  page_title: "Agentic RAG BDD Test Generator"
+  page_icon: "🧪"
+
+# Document Processing Settings
+document_processing:
+  # Supported file extensions
+  supported_extensions:
+    - .pdf
+    - .docx
+    - .doc
+    - .xlsx
+    - .xls
+    - .pptx
+    - .ppt
+    - .txt
+    - .md
+    - .json
+    - .csv
+  
+  # File size limits (in MB)
+  max_file_size: 50
+  
+  # Processing settings
+  extract_images: false
+  extract_tables: true
+  preserve_formatting: false
+
+# BDD Test Case Generation Settings
+bdd_generation:
+  # Template settings
+  default_template: basic_scenario
+  include_examples: true
+  include_background: false
+  
+  # Generation settings
+  max_steps_per_scenario: 10
+  include_tags: true
+  include_comments: true
+  
+  # Validation settings
+  validate_gherkin_syntax: true
+  check_step_patterns: true
+
+# Memory Store Settings
+memory_store:
+  # Database settings
+  db_path: memory_store.db
+  enable_wal_mode: true
+  
+  # Similarity settings
+  similarity_threshold: 0.7
+  max_similar_cases: 5
+  
+  # Cleanup settings
+  auto_cleanup_days: 30
+  max_test_cases: 10000
+
+# Security Settings
+security:
+  # API security
+  enable_rate_limiting: true
+  max_requests_per_minute: 100
+  
+  # Data protection
+  mask_sensitive_data: true
+  encrypt_stored_data: false
+  
+  # Audit logging
+  enable_audit_logging: true
+  audit_log_file: logs/audit.log
+
+# Integration Settings
+integrations:
+  # Webhook settings
+  enable_webhooks: false
+  webhook_url: ""
+  webhook_secret: ""
+  
+  # External API settings
+  api_timeout: 30
+  api_retry_attempts: 3
+  api_retry_delay: 1
+
+# Development Settings (for development environment only)
+development:
+  debug_mode: false
+  enable_hot_reload: true
+  show_sql_queries: false
+  enable_profiling: false
+  mock_external_apis: false
+
+# Testing Settings
+testing:
+  test_data_dir: tests/data
+  enable_test_mode: false
+  mock_database: false
+  test_timeout: 300

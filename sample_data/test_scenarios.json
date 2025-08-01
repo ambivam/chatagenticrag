@@ -1,0 +1,206 @@
+
+{
+  "test_scenarios": {
+    "user_authentication": [
+      {
+        "scenario_id": "AUTH_001",
+        "title": "Successful user login with valid credentials",
+        "description": "User should be able to login with correct email and password",
+        "preconditions": [
+          "User account exists in the system",
+          "User account is active and not locked",
+          "Login page is accessible"
+        ],
+        "test_steps": [
+          "Navigate to login page",
+          "Enter valid email address",
+          "Enter correct password",
+          "Click login button"
+        ],
+        "expected_results": [
+          "User is successfully authenticated",
+          "User is redirected to dashboard",
+          "Session is created",
+          "Welcome message is displayed"
+        ],
+        "priority": "high",
+        "category": "authentication"
+      },
+      {
+        "scenario_id": "AUTH_002",
+        "title": "Login failure with invalid credentials",
+        "description": "System should reject login attempts with incorrect credentials",
+        "preconditions": [
+          "User account exists in the system",
+          "Login page is accessible"
+        ],
+        "test_steps": [
+          "Navigate to login page",
+          "Enter valid email address",
+          "Enter incorrect password",
+          "Click login button"
+        ],
+        "expected_results": [
+          "Login attempt is rejected",
+          "Error message is displayed",
+          "User remains on login page",
+          "Failed attempt is logged"
+        ],
+        "priority": "high",
+        "category": "authentication"
+      }
+    ],
+    "payment_processing": [
+      {
+        "scenario_id": "PAY_001",
+        "title": "Successful credit card payment",
+        "description": "Customer should be able to complete payment with valid credit card",
+        "preconditions": [
+          "Customer has items in shopping cart",
+          "Payment gateway is operational",
+          "Credit card is valid and has sufficient funds"
+        ],
+        "test_steps": [
+          "Proceed to checkout",
+          "Select credit card payment method",
+          "Enter valid credit card details",
+          "Confirm payment"
+        ],
+        "expected_results": [
+          "Payment is processed successfully",
+          "Order confirmation is displayed",
+          "Email receipt is sent",
+          "Inventory is updated"
+        ],
+        "priority": "critical",
+        "category": "payment"
+      },
+      {
+        "scenario_id": "PAY_002",
+        "title": "Payment failure with insufficient funds",
+        "description": "System should handle payment failure gracefully",
+        "preconditions": [
+          "Customer has items in shopping cart",
+          "Credit card has insufficient funds"
+        ],
+        "test_steps": [
+          "Proceed to checkout",
+          "Select credit card payment method",
+          "Enter credit card details",
+          "Confirm payment"
+        ],
+        "expected_results": [
+          "Payment is declined",
+          "Error message is displayed",
+          "Alternative payment methods are suggested",
+          "Cart items remain reserved"
+        ],
+        "priority": "high",
+        "category": "payment"
+      }
+    ],
+    "data_validation": [
+      {
+        "scenario_id": "VAL_001",
+        "title": "Email format validation",
+        "description": "System should validate email format during registration",
+        "preconditions": [
+          "Registration form is accessible"
+        ],
+        "test_steps": [
+          "Navigate to registration page",
+          "Enter invalid email format",
+          "Attempt to submit form"
+        ],
+        "expected_results": [
+          "Validation error is displayed",
+          "Form submission is prevented",
+          "User is prompted to correct email format"
+        ],
+        "priority": "medium",
+        "category": "validation"
+      },
+      {
+        "scenario_id": "VAL_002",
+        "title": "Password strength validation",
+        "description": "System should enforce password strength requirements",
+        "preconditions": [
+          "Registration form is accessible",
+          "Password strength rules are defined"
+        ],
+        "test_steps": [
+          "Navigate to registration page",
+          "Enter weak password",
+          "Attempt to submit form"
+        ],
+        "expected_results": [
+          "Password strength error is displayed",
+          "Requirements are shown to user",
+          "Form submission is prevented"
+        ],
+        "priority": "medium",
+        "category": "validation"
+      }
+    ]
+  },
+  "test_data": {
+    "valid_users": [
+      {
+        "email": "john.doe@example.com",
+        "password": "SecurePass123!",
+        "name": "John Doe",
+        "role": "customer"
+      },
+      {
+        "email": "admin@example.com",
+        "password": "AdminPass456!",
+        "name": "Admin User",
+        "role": "administrator"
+      }
+    ],
+    "invalid_emails": [
+      "invalid-email",
+      "@example.com",
+      "user@",
+      "user.example.com",
+      ""
+    ],
+    "weak_passwords": [
+      "123456",
+      "password",
+      "abc123",
+      "qwerty",
+      ""
+    ],
+    "credit_cards": [
+      {
+        "number": "4111111111111111",
+        "type": "visa",
+        "cvv": "123",
+        "expiry": "12/25",
+        "status": "valid"
+      },
+      {
+        "number": "4000000000000002",
+        "type": "visa",
+        "cvv": "456",
+        "expiry": "06/24",
+        "status": "declined"
+      }
+    ]
+  },
+  "configuration": {
+    "test_environment": {
+      "base_url": "https://test.example.com",
+      "api_endpoint": "https://api.test.example.com",
+      "database": "test_database",
+      "timeout": 30
+    },
+    "test_settings": {
+      "parallel_execution": true,
+      "screenshot_on_failure": true,
+      "retry_failed_tests": 2,
+      "generate_reports": true
+    }
+  }
+}

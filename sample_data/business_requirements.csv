@@ -1,0 +1,22 @@
+
+Requirement ID,Title,Description,Priority,Category,Status,Assigned To,Due Date,Dependencies
+REQ001,User Registration,Users must be able to create new accounts with email verification,High,Authentication,In Progress,Dev Team A,2024-03-15,None
+REQ002,Password Reset,Users must be able to reset forgotten passwords via email,High,Authentication,Completed,Dev Team A,2024-02-28,REQ001
+REQ003,Multi-factor Authentication,Implement 2FA for enhanced security,Medium,Security,Planned,Security Team,2024-04-30,REQ001
+REQ004,Social Login,Allow login via Google and Facebook accounts,Low,Authentication,Planned,Dev Team B,2024-05-15,REQ001
+REQ005,Payment Processing,Integrate credit card payment processing,Critical,Payment,In Progress,Payment Team,2024-03-30,None
+REQ006,PayPal Integration,Add PayPal as payment option,High,Payment,Planned,Payment Team,2024-04-15,REQ005
+REQ007,Refund Processing,Implement automated refund processing,Medium,Payment,Planned,Payment Team,2024-05-30,REQ005
+REQ008,Inventory Management,Track product inventory in real-time,High,Inventory,In Progress,Backend Team,2024-03-20,None
+REQ009,Order Tracking,Customers can track order status,Medium,Orders,Planned,Frontend Team,2024-04-10,REQ008
+REQ010,Email Notifications,Send automated emails for order updates,Medium,Communication,In Progress,Backend Team,2024-03-25,REQ009
+REQ011,Search Functionality,Implement product search with filters,High,Search,Completed,Frontend Team,2024-02-15,None
+REQ012,Shopping Cart,Persistent shopping cart across sessions,High,Cart,Completed,Frontend Team,2024-02-20,None
+REQ013,Wishlist Feature,Users can save items to wishlist,Low,Features,Planned,Frontend Team,2024-06-01,REQ001
+REQ014,Product Reviews,Customers can leave product reviews,Medium,Reviews,Planned,Frontend Team,2024-05-01,REQ001
+REQ015,Admin Dashboard,Administrative interface for managing products,High,Admin,In Progress,Backend Team,2024-04-01,None
+REQ016,Analytics Integration,Integrate Google Analytics for tracking,Low,Analytics,Planned,Marketing Team,2024-06-15,None
+REQ017,Mobile Responsiveness,Ensure website works on mobile devices,High,UI/UX,Completed,Frontend Team,2024-01-30,None
+REQ018,Performance Optimization,Page load times under 3 seconds,Medium,Performance,In Progress,DevOps Team,2024-04-20,None
+REQ019,Security Audit,Conduct comprehensive security assessment,High,Security,Planned,Security Team,2024-05-15,None
+REQ020,Backup System,Implement automated database backups,Critical,Infrastructure,Completed,DevOps Team,2024-02-10,None
